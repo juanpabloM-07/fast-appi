@@ -60,3 +60,12 @@ def test_joblib_persistencia():
     recargado = importlib.reload(main)
     c3 = TestClient(recargado.app)
     assert c3.get("/predecir/10").json()["consumo_predicho"] == 40.04
+
+
+def test_script_genera_pkl(tmp_path):
+    import subprocess, sys
+    r = subprocess.run([sys.executable, "-I", os.path.abspath("entrenar_modelo.py")],
+                       cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert (tmp_path / "modelo.pkl").exists()
+    assert "40.03" in r.stdout

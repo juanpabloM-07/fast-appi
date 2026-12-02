@@ -32,7 +32,7 @@ DATOS_INICIALES = {
 }
 
 # Archivo donde se guarda el modelo entrenado (configurable con la variable RUTA_MODELO)
-RUTA_MODELO = Path(os.getenv("RUTA_MODELO", "modelo.joblib"))
+RUTA_MODELO = Path(os.getenv("RUTA_MODELO", "modelo.pkl"))
 
 # Estado del modelo (protegido con lock para reentrenar de forma segura)
 _lock = Lock()

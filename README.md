@@ -37,9 +37,10 @@ pip install -r requirements-dev.txt && pytest
 3. Si usas Web Service: Build `pip install -r requirements.txt`, Start `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 4. Al terminar, abre `https://TU-SERVICIO.onrender.com/docs` (Swagger).
 
-## Persistencia del modelo con joblib
-- Al entrenar (al iniciar, en `/entrenar` o en `/reiniciar`) el modelo se guarda en `modelo.joblib`.
-- Al iniciar el servidor, si el archivo existe se **carga** en vez de reentrenar; `GET /modelo` muestra el campo `origen` (`entrenado` o `cargado desde joblib`).
-- Si el archivo está dañado, se reentrena con los datos del taller.
-- Ruta configurable con la variable de entorno `RUTA_MODELO`.
-- En Render (plan gratis) el disco es temporal: el archivo se pierde al reiniciar o redesplegar y se vuelve a generar con los datos del taller.
+## Modelo guardado (modelo.pkl)
+- `python entrenar_modelo.py` entrena el modelo y genera **modelo.pkl** (con `joblib.dump`).
+- Al iniciar, la API carga `modelo.pkl` si existe (`GET /modelo` muestra `origen: "cargado desde joblib"`); si no existe o está dañado, entrena con los datos del taller.
+- `/entrenar` y `/reiniciar` vuelven a guardar el archivo. Ruta configurable con `RUTA_MODELO`.
+- `modelo.pkl` está incluido en el repo para que Render lo cargue al arrancar. En el plan gratis el disco es temporal: lo que se reentrene con `/entrenar` se pierde al reiniciar.
+- Seguridad: nunca cargues un `.pkl` de una fuente desconocida (puede ejecutar código).
+- `scikit-learn` está fijado en `requirements.txt` porque un `.pkl` solo es compatible con la misma versión con la que se creó.
